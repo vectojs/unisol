@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unisol — a 3D map of Kubernetes</title>
+    <meta
+      name="description"
+      content="Unisol is an interactive 3D knowledge graph of the Kubernetes resource model — draggable, selectable nodes with a canvas-native VectoJS UI overlay, built on @vectojs/graph3d."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Unisol" />
+    <meta property="og:title" content="Unisol — a 3D map of Kubernetes" />
+    <meta
+      property="og:description"
+      content="An interactive 3D knowledge graph of the Kubernetes resource model, built on VectoJS."
+    />
+    <meta property="og:url" content="https://unisol.vectojs.org/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Unisol — a 3D map of Kubernetes" />
+    <meta
+      name="twitter:description"
+      content="An interactive 3D knowledge graph of the Kubernetes resource model, built on VectoJS."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #05070d;
+        --text-color: #f3f4f6;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-family: "Inter", sans-serif;
+      }
+
+      /*
+       * The graph (WebGL) and the VectoJS overlay each create their own
+       * <canvas> inside #app and absolutely fill it. The overlay canvas is
+       * pointer-events:none (set in Overlay.ts) so camera gestures reach the
+       * WebGL canvas; only VectoJS's projected shadow-DOM nodes capture clicks.
+       */
+      #app {
+        position: absolute;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(circle at 50% 40%, #0a1120 0%, #05070d 70%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
