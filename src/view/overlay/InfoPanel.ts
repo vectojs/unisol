@@ -1,4 +1,4 @@
-import { Entity, type IRenderer } from "@vectojs/core";
+import { Group, type Entity } from "@vectojs/core";
 import { Card, Link, Stack, Text } from "@vectojs/ui";
 import type { ConceptNode, KnowledgeGraph } from "../../model/index.ts";
 import {
@@ -29,7 +29,7 @@ const KIND_LABEL: Record<string, string> = {
  * `scene.detachA11y(child)` for interactive children before they are dropped,
  * which {@link clear} does through the provided callback.
  */
-export class InfoPanel extends Entity {
+export class InfoPanel extends Group {
   private readonly card: Card;
   private body: Stack | null = null;
 
@@ -38,9 +38,10 @@ export class InfoPanel extends Entity {
     panelHeight: number,
     private readonly onDetach: (entity: Entity) => void,
   ) {
+    // Group is a transform-only container: it draws nothing and never becomes
+    // a pick target, so the Card below owns the background and its children own
+    // their own hits — exactly the old hand-rolled empty-render behavior.
     super();
-    this.width = PANEL_WIDTH;
-    this.height = panelHeight - 2 * PAD;
     this.card = new Card({
       width: PANEL_WIDTH,
       height: panelHeight - 2 * PAD,
@@ -52,14 +53,6 @@ export class InfoPanel extends Entity {
     });
     this.add(this.card);
     this.showEmpty();
-  }
-
-  /** Structural host; the card draws the background. */
-  render(_r: IRenderer): void {}
-
-  /** Non-interactive container: the card + children handle their own hits. */
-  isPointInside(): boolean {
-    return false;
   }
 
   /** Reposition against a viewport of the given size (right-aligned). */

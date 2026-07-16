@@ -1,4 +1,4 @@
-import { Entity, Scene, type IRenderer } from "@vectojs/core";
+import { Rect, Scene } from "@vectojs/core";
 import { Card, Stack, Text } from "@vectojs/ui";
 import type { ConceptNode, KnowledgeGraph } from "../../model/index.ts";
 import { CATEGORIES } from "../../model/index.ts";
@@ -124,7 +124,7 @@ class Legend extends Card {
         gap: 8,
         align: "center",
       });
-      row.add(new Swatch(meta.color));
+      row.add(new Rect({ width: 12, height: 12, radius: 3, fill: meta.color }));
       row.add(
         new Text(meta.label, {
           font: "12px Inter, sans-serif",
@@ -134,24 +134,5 @@ class Legend extends Card {
       stack.add(row);
     }
     this.add(stack);
-  }
-}
-
-/** A tiny filled square used as a legend color key. */
-class Swatch extends Entity {
-  constructor(private readonly color: string) {
-    super();
-    this.width = 12;
-    this.height = 12;
-  }
-
-  isPointInside(): boolean {
-    return false;
-  }
-
-  render(r: IRenderer): void {
-    r.beginPath();
-    r.roundRect(0, 2, 12, 12, 3);
-    r.fill(this.color);
   }
 }
