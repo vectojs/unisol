@@ -12,10 +12,10 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@vectojs/core": "1.9.2",
-    "@vectojs/devtools": "0.4.2",
+    "@vectojs/core": "1.15.0",
+    "@vectojs/devtools": "0.5.0",
     "@vectojs/graph3d": "0.2.1",
-    "@vectojs/ui": "1.9.3",
+    "@vectojs/ui": "2.0.0",
     "three": "^0.185.1"
   },
   "devDependencies": {
