@@ -1,8 +1,8 @@
-import { Card, Text } from "@vectojs/ui";
+import { Card, Text } from '@vectojs/ui';
 
 const PAD_X = 10;
 const PAD_Y = 6;
-const FONT = "600 13px Inter, sans-serif";
+const FONT = '600 13px Inter, sans-serif';
 const CHAR_W = 7.2;
 const LINE_H = 16;
 /** Parked far off-screen while hidden so it never triggers overlap findings. */
@@ -21,14 +21,14 @@ export class Tooltip extends Card {
     super({
       width: 0,
       height: LINE_H + PAD_Y * 2,
-      bg: "rgba(6, 11, 22, 0.92)",
-      border: "#2b3a55",
+      bg: 'rgba(6, 11, 22, 0.92)',
+      border: '#2b3a55',
       borderWidth: 1,
       radius: 8,
     });
     this.opacity = 0;
     this.setPosition(OFFSCREEN, OFFSCREEN);
-    this.labelText = new Text("", { font: FONT, color: "#e8eef8" });
+    this.labelText = new Text('', { font: FONT, color: '#e8eef8' });
     this.labelText.setPosition(PAD_X, PAD_Y);
     this.add(this.labelText);
   }

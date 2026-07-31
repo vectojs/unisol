@@ -1,4 +1,4 @@
-import type { Category, CategoryMeta } from "./types";
+import type { Category, CategoryMeta } from './types';
 
 /**
  * Category → display label + palette color. Colors are chosen for contrast on
@@ -6,19 +6,19 @@ import type { Category, CategoryMeta } from "./types";
  * forms of color-vision deficiency (blue/amber/green/red/purple/cyan spread).
  */
 export const CATEGORIES: readonly CategoryMeta[] = [
-  { category: "control-plane", label: "Control plane", color: "#4f9cff" },
-  { category: "node", label: "Node", color: "#22d3ee" },
-  { category: "workload", label: "Workloads", color: "#f59e0b" },
+  { category: 'control-plane', label: 'Control plane', color: '#4f9cff' },
+  { category: 'node', label: 'Node', color: '#22d3ee' },
+  { category: 'workload', label: 'Workloads', color: '#f59e0b' },
   {
-    category: "service-networking",
-    label: "Service & networking",
-    color: "#34d399",
+    category: 'service-networking',
+    label: 'Service & networking',
+    color: '#34d399',
   },
-  { category: "config-storage", label: "Config & storage", color: "#a78bfa" },
+  { category: 'config-storage', label: 'Config & storage', color: '#a78bfa' },
   {
-    category: "access-control",
-    label: "Access control (RBAC)",
-    color: "#fb7185",
+    category: 'access-control',
+    label: 'Access control (RBAC)',
+    color: '#fb7185',
   },
 ];
 

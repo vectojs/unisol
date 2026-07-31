@@ -1,11 +1,6 @@
-import type { GraphData, GraphNode, GraphLink } from "@vectojs/graph3d";
-import type {
-  KnowledgeGraph,
-  ConceptId,
-  ConceptNode,
-  ConceptEdge,
-} from "./types";
-import { categoryColor } from "./categories";
+import type { GraphData, GraphNode, GraphLink } from '@vectojs/graph3d';
+import type { KnowledgeGraph, ConceptId, ConceptNode, ConceptEdge } from './types';
+import { categoryColor } from './categories';
 
 /**
  * Pure model-layer helpers over a {@link KnowledgeGraph}. No Three.js, no
@@ -26,12 +21,9 @@ export function validateGraph(graph: KnowledgeGraph): string[] {
     seen.add(node.id);
   }
   for (const edge of graph.edges) {
-    if (!seen.has(edge.source))
-      problems.push(`edge source not found: ${edge.source}`);
-    if (!seen.has(edge.target))
-      problems.push(`edge target not found: ${edge.target}`);
-    if (edge.source === edge.target)
-      problems.push(`self-loop edge on: ${edge.source}`);
+    if (!seen.has(edge.source)) problems.push(`edge source not found: ${edge.source}`);
+    if (!seen.has(edge.target)) problems.push(`edge target not found: ${edge.target}`);
+    if (edge.source === edge.target) problems.push(`self-loop edge on: ${edge.source}`);
   }
   return problems;
 }

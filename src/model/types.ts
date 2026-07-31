@@ -17,22 +17,22 @@ export type ConceptId = string;
  * node color palette and the legend grouping in the overlay.
  */
 export type Category =
-  | "control-plane"
-  | "node"
-  | "workload"
-  | "service-networking"
-  | "config-storage"
-  | "access-control";
+  | 'control-plane'
+  | 'node'
+  | 'workload'
+  | 'service-networking'
+  | 'config-storage'
+  | 'access-control';
 
 /** A relationship kind between two concepts, shown in the info panel. */
 export type RelationKind =
-  | "manages" // controller owns/creates the target (Deployment manages ReplicaSet)
-  | "routes-to" // network path (Service routes-to Pod)
-  | "mounts" // Pod consumes a config/storage object
-  | "schedules" // scheduler places a Pod onto a Node
-  | "grants" // RBAC binding grants a role
-  | "watches" // control-plane component reconciles a resource
-  | "stores"; // persistence relationship
+  | 'manages' // controller owns/creates the target (Deployment manages ReplicaSet)
+  | 'routes-to' // network path (Service routes-to Pod)
+  | 'mounts' // Pod consumes a config/storage object
+  | 'schedules' // scheduler places a Pod onto a Node
+  | 'grants' // RBAC binding grants a role
+  | 'watches' // control-plane component reconciles a resource
+  | 'stores'; // persistence relationship
 
 /** A single concept in the knowledge graph. */
 export interface ConceptNode {

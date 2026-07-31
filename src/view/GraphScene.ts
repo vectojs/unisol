@@ -1,8 +1,8 @@
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { D3ForceLayout, Graph3D, GraphInteraction } from "@vectojs/graph3d";
-import type { KnowledgeGraph } from "../model/index.ts";
-import { toGraphData } from "../model/index.ts";
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { D3ForceLayout, Graph3D, GraphInteraction } from '@vectojs/graph3d';
+import type { KnowledgeGraph } from '../model/index.ts';
+import { toGraphData } from '../model/index.ts';
 
 /**
  * Callbacks the {@link GraphScene} raises as the user interacts with the 3D
@@ -55,13 +55,13 @@ export class GraphScene {
     graphData: KnowledgeGraph,
     callbacks: GraphSceneCallbacks = {},
   ) {
-    const canvas = document.createElement("canvas");
-    canvas.style.position = "absolute";
-    canvas.style.inset = "0";
-    canvas.style.width = "100%";
-    canvas.style.height = "100%";
-    canvas.style.display = "block";
-    canvas.style.cursor = "grab";
+    const canvas = document.createElement('canvas');
+    canvas.style.position = 'absolute';
+    canvas.style.inset = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.display = 'block';
+    canvas.style.cursor = 'grab';
     container.appendChild(canvas);
     this.canvas = canvas;
 
@@ -79,11 +79,11 @@ export class GraphScene {
     this.renderer.setSize(w, h, false);
 
     this.scene = new THREE.Scene();
-    this.scene.add(new THREE.AmbientLight("#ffffff", 0.85));
-    const keyLight = new THREE.DirectionalLight("#ffffff", 0.65);
+    this.scene.add(new THREE.AmbientLight('#ffffff', 0.85));
+    const keyLight = new THREE.DirectionalLight('#ffffff', 0.65);
     keyLight.position.set(60, 80, 120);
     this.scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight("#8ab4ff", 0.25);
+    const rimLight = new THREE.DirectionalLight('#8ab4ff', 0.25);
     rimLight.position.set(-80, -40, -60);
     this.scene.add(rimLight);
 
@@ -103,7 +103,7 @@ export class GraphScene {
     this.graph = new Graph3D({
       nodeRadius: 3,
       nodeSegments: 16,
-      linkColor: "#4a5568",
+      linkColor: '#4a5568',
       linkOpacity: 0.28,
     });
     this.graph.setGraphData(data);
@@ -114,7 +114,7 @@ export class GraphScene {
 
     // Stop auto-rotate as soon as the user grabs the camera, so it does not
     // fight manual orbiting — a small UX nicety over the website demo.
-    this.controls.addEventListener("start", () => {
+    this.controls.addEventListener('start', () => {
       this.controls.autoRotate = false;
     });
 
@@ -125,7 +125,7 @@ export class GraphScene {
       layout: this.layout,
       nodeCount: graphData.nodes.length,
       onHover: (index) => {
-        this.canvas.style.cursor = index !== null ? "pointer" : "grab";
+        this.canvas.style.cursor = index !== null ? 'pointer' : 'grab';
         callbacks.onHover?.(index);
       },
       onSelect: (index) => {
@@ -199,7 +199,7 @@ export class GraphScene {
     }
     if (!this.selectionRing) {
       const geometry = new THREE.TorusGeometry(7, 0.6, 8, 40);
-      const material = new THREE.MeshBasicMaterial({ color: "#ffffff" });
+      const material = new THREE.MeshBasicMaterial({ color: '#ffffff' });
       this.selectionRing = new THREE.Mesh(geometry, material);
       this.scene.add(this.selectionRing);
     }

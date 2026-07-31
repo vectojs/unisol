@@ -1,6 +1,6 @@
-import { KNOWLEDGE_GRAPH, buildIndex } from "./model/index.ts";
-import { GraphScene } from "./view/GraphScene.ts";
-import { Overlay } from "./view/overlay/Overlay.ts";
+import { KNOWLEDGE_GRAPH, buildIndex } from './model/index.ts';
+import { GraphScene } from './view/GraphScene.ts';
+import { Overlay } from './view/overlay/Overlay.ts';
 
 /**
  * Unisol entry point: wires the WebGL {@link GraphScene} (3D node cloud, orbit,
@@ -9,8 +9,8 @@ import { Overlay } from "./view/overlay/Overlay.ts";
  * `<a>`. Append `?debug` to the URL to attach the VectoJS devtools inspector.
  */
 async function main(): Promise<void> {
-  const container = document.getElementById("app");
-  if (!container) throw new Error("missing #app container");
+  const container = document.getElementById('app');
+  if (!container) throw new Error('missing #app container');
 
   const graph = KNOWLEDGE_GRAPH;
   const index = buildIndex(graph);
@@ -49,14 +49,14 @@ async function main(): Promise<void> {
     graphScene.resize(w, h);
     overlay.resize(w, h);
   };
-  window.addEventListener("resize", () => requestAnimationFrame(resize));
+  window.addEventListener('resize', () => requestAnimationFrame(resize));
 
   // Forge convention: `?debug` attaches the devtools inspector and exposes the
   // app internals on window.__app for headless inspection / the audit gate.
-  const debug = new URLSearchParams(location.search).has("debug");
+  const debug = new URLSearchParams(location.search).has('debug');
   if (debug) {
-    const { attachDevtools } = await import("@vectojs/devtools");
-    const { auditScene } = await import("@vectojs/devtools/headless");
+    const { attachDevtools } = await import('@vectojs/devtools');
+    const { auditScene } = await import('@vectojs/devtools/headless');
     attachDevtools(overlay.scene);
     (window as unknown as { __app: unknown }).__app = {
       scene: overlay.scene,

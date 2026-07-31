@@ -1,22 +1,18 @@
-import { Group, type Entity } from "@vectojs/core";
-import { Card, Link, Stack, Text } from "@vectojs/ui";
-import type { ConceptNode, KnowledgeGraph } from "../../model/index.ts";
-import {
-  categoryColor,
-  categoryLabel,
-  relationsOf,
-} from "../../model/index.ts";
+import { Group, type Entity } from '@vectojs/core';
+import { Card, Link, Stack, Text } from '@vectojs/ui';
+import type { ConceptNode, KnowledgeGraph } from '../../model/index.ts';
+import { categoryColor, categoryLabel, relationsOf } from '../../model/index.ts';
 
 const PANEL_WIDTH = 340;
 const PAD = 20;
 const KIND_LABEL: Record<string, string> = {
-  manages: "manages",
-  "routes-to": "routes to",
-  mounts: "mounts",
-  schedules: "schedules",
-  grants: "grants",
-  watches: "watches",
-  stores: "stores",
+  manages: 'manages',
+  'routes-to': 'routes to',
+  mounts: 'mounts',
+  schedules: 'schedules',
+  grants: 'grants',
+  watches: 'watches',
+  stores: 'stores',
 };
 
 /**
@@ -45,11 +41,11 @@ export class InfoPanel extends Group {
     this.card = new Card({
       width: PANEL_WIDTH,
       height: panelHeight - 2 * PAD,
-      bg: "rgba(10, 16, 30, 0.86)",
-      border: "#26324a",
+      bg: 'rgba(10, 16, 30, 0.86)',
+      border: '#26324a',
       borderWidth: 1,
       radius: 16,
-      label: "Concept details",
+      label: 'Concept details',
     });
     this.add(this.card);
     this.showEmpty();
@@ -78,7 +74,7 @@ export class InfoPanel extends Group {
   }
 
   private mountBody(): Stack {
-    const body = new Stack({ direction: "vertical", gap: 12 });
+    const body = new Stack({ direction: 'vertical', gap: 12 });
     body.setPosition(PAD, PAD);
     this.card.add(body);
     this.body = body;
@@ -90,29 +86,26 @@ export class InfoPanel extends Group {
     this.clearBody();
     const body = this.mountBody();
     body.add(
-      new Text("Unisol", {
-        font: "600 22px Outfit, sans-serif",
-        color: "#f1f5f9",
+      new Text('Unisol', {
+        font: '600 22px Outfit, sans-serif',
+        color: '#f1f5f9',
       }),
     );
     body.add(
-      new Text("An interactive 3D map of the Kubernetes resource model.", {
-        font: "14px Inter, sans-serif",
-        color: "#94a3b8",
+      new Text('An interactive 3D map of the Kubernetes resource model.', {
+        font: '14px Inter, sans-serif',
+        color: '#94a3b8',
         maxWidth: PANEL_WIDTH - 2 * PAD,
         lineHeight: 20,
       }),
     );
     body.add(
-      new Text(
-        "Click a node to inspect it. Drag to reposition. Scroll to zoom.",
-        {
-          font: "13px Inter, sans-serif",
-          color: "#64748b",
-          maxWidth: PANEL_WIDTH - 2 * PAD,
-          lineHeight: 19,
-        },
-      ),
+      new Text('Click a node to inspect it. Drag to reposition. Scroll to zoom.', {
+        font: '13px Inter, sans-serif',
+        color: '#64748b',
+        maxWidth: PANEL_WIDTH - 2 * PAD,
+        lineHeight: 19,
+      }),
     );
     body.layout();
   }
@@ -125,8 +118,8 @@ export class InfoPanel extends Group {
 
     body.add(
       new Text(node.label, {
-        font: "600 22px Outfit, sans-serif",
-        color: "#f8fafc",
+        font: '600 22px Outfit, sans-serif',
+        color: '#f8fafc',
         maxWidth: innerWidth,
         lineHeight: 26,
       }),
@@ -134,15 +127,15 @@ export class InfoPanel extends Group {
 
     body.add(
       new Text(`${categoryLabel(node.category)}  ·  ${node.apiVersion}`, {
-        font: "12px Inter, sans-serif",
+        font: '12px Inter, sans-serif',
         color: categoryColor(node.category),
       }),
     );
 
     body.add(
       new Text(node.summary, {
-        font: "14px Inter, sans-serif",
-        color: "#cbd5e1",
+        font: '14px Inter, sans-serif',
+        color: '#cbd5e1',
         maxWidth: innerWidth,
         lineHeight: 20,
       }),
@@ -151,18 +144,18 @@ export class InfoPanel extends Group {
     const relations = relationsOf(this.graph, node.id);
     if (relations.length > 0) {
       body.add(
-        new Text("Relationships", {
-          font: "600 13px Inter, sans-serif",
-          color: "#e2e8f0",
+        new Text('Relationships', {
+          font: '600 13px Inter, sans-serif',
+          color: '#e2e8f0',
         }),
       );
       for (const rel of relations.slice(0, 8)) {
-        const arrow = rel.outgoing ? "→" : "←";
+        const arrow = rel.outgoing ? '→' : '←';
         const verb = KIND_LABEL[rel.edge.kind] ?? rel.edge.kind;
         body.add(
           new Text(`${arrow}  ${verb}  ${rel.node.label}`, {
-            font: "13px Inter, sans-serif",
-            color: "#9aa8bd",
+            font: '13px Inter, sans-serif',
+            color: '#9aa8bd',
             maxWidth: innerWidth,
             lineHeight: 18,
           }),
@@ -171,10 +164,10 @@ export class InfoPanel extends Group {
     }
 
     body.add(
-      new Link("Open Kubernetes docs  ↗", {
+      new Link('Open Kubernetes docs  ↗', {
         href: node.docsUrl,
-        color: "#5eb3f8",
-        font: "600 14px Inter, sans-serif",
+        color: '#5eb3f8',
+        font: '600 14px Inter, sans-serif',
       }),
     );
 

@@ -1,9 +1,9 @@
-import { Rect, Scene } from "@vectojs/core";
-import { Card, Stack, Text } from "@vectojs/ui";
-import type { ConceptNode, KnowledgeGraph } from "../../model/index.ts";
-import { CATEGORIES } from "../../model/index.ts";
-import { InfoPanel } from "./InfoPanel.ts";
-import { Tooltip } from "./Tooltip.ts";
+import { Rect, Scene } from '@vectojs/core';
+import { Card, Stack, Text } from '@vectojs/ui';
+import type { ConceptNode, KnowledgeGraph } from '../../model/index.ts';
+import { CATEGORIES } from '../../model/index.ts';
+import { InfoPanel } from './InfoPanel.ts';
+import { Tooltip } from './Tooltip.ts';
 
 /**
  * The 2D UI half of Unisol, rendered by a VectoJS {@link Scene} on a
@@ -22,13 +22,13 @@ export class Overlay {
   private readonly tooltip: Tooltip;
 
   constructor(container: HTMLElement, graph: KnowledgeGraph) {
-    const canvas = document.createElement("canvas");
-    canvas.style.position = "absolute";
-    canvas.style.inset = "0";
-    canvas.style.width = "100%";
-    canvas.style.height = "100%";
-    canvas.style.display = "block";
-    canvas.style.pointerEvents = "none";
+    const canvas = document.createElement('canvas');
+    canvas.style.position = 'absolute';
+    canvas.style.inset = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.display = 'block';
+    canvas.style.pointerEvents = 'none';
     container.appendChild(canvas);
     this.canvas = canvas;
 
@@ -36,7 +36,7 @@ export class Overlay {
     const h = container.clientHeight || window.innerHeight;
 
     this.scene = new Scene(canvas, { maxFPS: 60, disableWindowResize: true });
-    this.scene.renderMode = "onDemand";
+    this.scene.renderMode = 'onDemand';
     this.scene.resize(w, h);
 
     this.panel = new InfoPanel(graph, h, (e) => this.scene.detachA11y(e));
@@ -102,33 +102,33 @@ class Legend extends Card {
     super({
       width: 210,
       height,
-      bg: "rgba(10, 16, 30, 0.82)",
-      border: "#26324a",
+      bg: 'rgba(10, 16, 30, 0.82)',
+      border: '#26324a',
       borderWidth: 1,
       radius: 12,
-      label: "Category legend",
+      label: 'Category legend',
     });
     this.contentHeight = height;
 
-    const stack = new Stack({ direction: "vertical", gap: 8 });
+    const stack = new Stack({ direction: 'vertical', gap: 8 });
     stack.setPosition(16, 14);
     stack.add(
-      new Text("Categories", {
-        font: "600 13px Inter, sans-serif",
-        color: "#e2e8f0",
+      new Text('Categories', {
+        font: '600 13px Inter, sans-serif',
+        color: '#e2e8f0',
       }),
     );
     for (const meta of CATEGORIES) {
       const row = new Stack({
-        direction: "horizontal",
+        direction: 'horizontal',
         gap: 8,
-        align: "center",
+        align: 'center',
       });
       row.add(new Rect({ width: 12, height: 12, radius: 3, fill: meta.color }));
       row.add(
         new Text(meta.label, {
-          font: "12px Inter, sans-serif",
-          color: "#b6c2d4",
+          font: '12px Inter, sans-serif',
+          color: '#b6c2d4',
         }),
       );
       stack.add(row);
